@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account - NeoGest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Smooth hover transitions */
+    .menu-item {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .menu-item:hover {
+      background-color: #f9fafb;
+      transform: translateX(4px);
+    }
+    /* Profile info text alignment */
+    .profile-info p {
+      line-height: 1.6;
+    }
+    /* Form input focus styles */
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    /* Modal styles */
+    .modal {
+      transition: opacity 0.3s ease;
+    }
+    .modal-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    /* Profile picture preview */
+    .profile-pic {
+      object-fit: cover;
+    }
+    /* Sidebar effect */
+    .profile-sidebar {
+      border-right: 1px solid #e5e7eb;
+    }
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .profile-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen">
+  <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden my-8">
+    <!-- Header -->
+    <div class="p-6 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+      <h2 class="text-2xl font-bold text-gray-800">My Account - NeoGest</h2>
+      <button onclick="window.location.href='index.html'" class="text-blue-500 hover:text-blue-600 font-medium">Back to Dashboard</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-3">
+      <!-- Profile Section (Sidebar) -->
+      <div class="profile-sidebar p-6 lg:col-span-1">
+        <div id="profile-section">
+          <div id="profile-view" class="space-y-4">
+            <img id="profile-pic" src="https://via.placeholder.com/96" alt="Profile Picture" class="w-24 h-24 rounded-full profile-pic mx-auto">
+            <div class="profile-info text-center">
+              <p class="text-lg font-semibold text-gray-800">Komal</p>
+              <p class="text-sm text-gray-600">komaltej111@gmail.com</p>
+              <p class="text-sm text-gray-600">7386155280</p>
+              <p id="profile-address" class="text-sm text-gray-600 hidden"></p>
+            </div>
+            <button onclick="toggleEditForm()" class="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 transition">Edit Profile</button>
+          </div>
+          <form id="profile-form" class="hidden space-y-4" onsubmit="handleProfileSubmit(event)">
+            <div>
+              <label for="profile-pic-upload" class="block text-sm font-medium text-gray-700 mb-1">Profile Picture</label>
+              <input type="file" id="profile-pic-upload" name="profile-pic" accept="image/*" class="w-full p-2 border border-gray-300 rounded-md text-gray-900">
+            </div>
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+              <input type="text" id="name" name="name" value="Komal" required class="w-full p-2 border border-gray-300 rounded-md text-gray-900" placeholder="Enter your name">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input type="email" id="email" name="email" value="komaltej111@gmail.com" required class="w-full p-2 border border-gray-300 rounded-md text-gray-900" placeholder="Enter your email address">
+            </div>
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+              <input type="tel" id="phone" name="phone" value="7386155280" required class="w-full p-2 border border-gray-300 rounded-md text-gray-900" placeholder="Enter your phone number">
+            </div>
+            <div>
+              <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+              <input type="text" id="address" name="address" value="" class="w-full p-2 border border-gray-300 rounded-md text-gray-900" placeholder="Enter your address">
+            </div>
+            <div class="flex space-x-4">
+              <button type="submit" id="save-button" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition flex-1">Save</button>
+              <button type="button" onclick="toggleEditForm()" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400 transition flex-1">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Menu Items (Main Content) -->
+      <div class="p-6 lg:col-span-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button onclick="showOrders()" class="menu-item flex justify-between items-center p-4 text-gray-800 bg-gray-50 rounded-md shadow-sm">
+            <span class="font-medium">Orders</span>
+            <span class="text-gray-500">></span>
+          </button>
+          <button onclick="showCustomerCare()" class="menu-item flex justify-between items-center p-4 text-gray-800 bg-gray-50 rounded-md shadow-sm">
+            <span class="font-medium">Customer Care</span>
+            <span class="text-gray-500">></span>
+          </button>
+          <button onclick="showInviteFriends()" class="menu-item flex justify-between items-center p-4 text-gray-800 bg-gray-50 rounded-md shadow-sm">
+            <div>
+              <p class="font-medium">Invite Friends & Earn</p>
+              <p class="text-xs text-gray-500">₹100 SuperCash per friend</p>
+            </div>
+            <span class="text-gray-500">></span>
+          </button>
+          <button onclick="showWallet()" class="menu-item flex justify-between items-center p-4 text-gray-800 bg-gray-50 rounded-md shadow-sm">
+            <div>
+              <p class="font-medium">NeoGest Wallet</p>
+              <p class="text-xs text-gray-500">Manage rewards and refunds</p>
+            </div>
+            <span class="text-gray-500">></span>
+          </button>
+          <button onclick="showSavedCards()" class="menu-item flex justify-between items-center p-4 text-gray-800 bg-gray-50 rounded-md shadow-sm">
+            <span class="font-medium">Saved Cards</span>
+            <span class="text-gray-500">></span>
+          </button>
+          <button onclick="showRewards()" class="menu-item flex justify-between items-center p-4 text-gray-800 bg-gray-50 rounded-md shadow-sm">
+            <span class="font-medium">My Rewards</span>
+            <span class="text-gray-500">></span>
+          </button>
+          <button onclick="showAddress()" class="menu-item flex justify-between items-center p-4 text-gray-800 bg-gray-50 rounded-md shadow-sm">
+            <span class="font-medium">Address</span>
+            <span class="text-gray-500">></span>
+          </button>
+          <button onclick="showNotifications()" class="menu-item flex justify-between items-center p-4 text-gray-800 bg-gray-50 rounded-md shadow-sm">
+            <span class="font-medium">Notifications</span>
+            <span class="text-gray-500">></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for dynamic content -->
+  <div id="modal" class="modal modal-hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-8 w-full max-w-2xl">
+      <div class="flex justify-between items-center mb-6">
+        <h3 id="modal-title" class="text-xl font-semibold text-gray-800"></h3>
+        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    let profileData = {
+      name: "Komal",
+      email: "komaltej111@gmail.com",
+      phone: "7386155280",
+      address: "",
+      profilePic: "https://via.placeholder.com/96"
+    };
+
+    let orders = [
+      { id: 1, product: "Smart Home Controller", date: "2025-05-20", total: 1499 },
+      { id: 2, product: "Smart Light Bulb", date: "2025-05-25", total: 499 }
+    ];
+
+    function toggleEditForm() {
+      const profileView = document.getElementById('profile-view');
+      const profileForm = document.getElementById('profile-form');
+      profileView.classList.toggle('hidden');
+      profileForm.classList.toggle('hidden');
+    }
+
+    function handleProfileSubmit(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      const name = formData.get('name');
+      const email = formData.get('email');
+      const phone = formData.get('phone');
+      const address = formData.get('address');
+      const profilePicFile = formData.get('profile-pic');
+
+      // Validation
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+      const phoneRegex = /^[0-9]{10}$/;
+      if (!phoneRegex.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        return;
+      }
+
+      // Update profile data
+      profileData = { ...profileData, name, email, phone, address };
+
+      // Handle profile picture upload
+      if (profilePicFile && profilePicFile.size > 0) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          profileData.profilePic = e.target.result;
+          document.getElementById('profile-pic').src = profileData.profilePic;
+        };
+        reader.readAsDataURL(profilePicFile);
+      }
+
+      // Update profile view
+      const profileInfo = document.querySelector('.profile-info');
+      profileInfo.innerHTML = `
+        <p class="text-lg font-semibold text-gray-800">${name}</p>
+        <p class="text-sm text-gray-600">${email}</p>
+        <p class="text-sm text-gray-600">${phone}</p>
+        <p id="profile-address" class="text-sm text-gray-600 ${address ? '' : 'hidden'}">${address}</p>
+      `;
+
+      toggleEditForm();
+      alert('Profile updated successfully!');
+    }
+
+    function openModal(title, content) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-content').innerHTML = content;
+      document.getElementById('modal').classList.remove('modal-hidden');
+      document.getElementById('modal').classList.add('modal-visible');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('modal-visible');
+      document.getElementById('modal').classList.add('modal-hidden');
+    }
+
+    function showOrders() {
+      const content = orders.length ? `
+        <div class="space-y-6">
+          ${orders.map(order => `
+            <div class="border-b pb-4">
+              <p class="font-semibold">Order #${order.id}</p>
+              <p>Product: ${order.product}</p>
+              <p>Date: ${order.date}</p>
+              <p>Total: ₹${order.total}</p>
+            </div>
+          `).join('')}
+        </div>
+      ` : `<p class="text-gray-600">No orders found.</p>`;
+      openModal('My Orders', content);
+    }
+
+    function showCustomerCare() {
+      const content = `
+        <div>
+          <p class="text-gray-600 mb-4">Contact our support team:</p>
+          <p class="mb-2"><strong>Email:</strong> neogest.store@gmail.com</p>
+          <p class="mb-4"><strong>Phone:</strong> +91 9876543210</p>
+          <form onsubmit="handleContactSubmit(event)">
+            <div class="mb-4">
+              <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+              <textarea id="contact-message" name="message" class="w-full p-2 border border-gray-300 rounded-md" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition w-full">Send</button>
+          </form>
+        </div>
+      `;
+      openModal('Customer Care', content);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      alert('Message sent to customer care!');
+      closeModal();
+    }
+
+    function showInviteFriends() {
+      const content = `
+        <div>
+          <p class="text-gray-600 mb-4">Share this referral link with your friends:</p>
+          <input type="text" value="https://neogest.com/refer?code=ABC123" readonly class="w-full p-2 border border-gray-300 rounded-md mb-4 text-gray-900">
+          <button onclick="copyReferralLink()" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition w-full">Copy Link</button>
+        </div>
+      `;
+      openModal('Invite Friends & Earn', content);
+    }
+
+    function copyReferralLink() {
+      navigator.clipboard.writeText('https://neogest.com/refer?code=ABC123');
+      alert('Referral link copied!');
+    }
+
+    function showWallet() {
+      const content = `
+        <div>
+          <p class="text-gray-600 mb-4">NeoGest Wallet Balance: ₹500</p>
+          <button onclick="alert('Add Gift Card functionality not implemented.')" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition w-full">Add Gift Card</button>
+        </div>
+      `;
+      openModal('NeoGest Wallet', content);
+    }
+
+    function showSavedCards() {
+      const content = `<p class="text-gray-600">No saved cards. Add a card in the NeoGest Wallet section.</p>`;
+      openModal('Saved Cards', content);
+    }
+
+    function showRewards() {
+      const content = `
+        <div class="space-y-4">
+          <div class="border-b pb-4">
+            <p class="font-semibold">₹50 SuperCash</p>
+            <p>Expires: 2025-06-30</p>
+          </div>
+          <div class="border-b pb-4">
+            <p class="font-semibold">10% Off Coupon</p>
+            <p>Expires: 2025-07-15</p>
+          </div>
+        </div>
+      `;
+      openModal('My Rewards', content);
+    }
+
+    function showAddress() {
+      const content = `
+        <form onsubmit="handleAddressSubmit(event)">
+          <div class="mb-4">
+            <label for="address-input" class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+            <input type="text" id="address-input" name="address" value="${profileData.address}" class="w-full p-2 border border-gray-300 rounded-md text-gray-900" required>
+          </div>
+          <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition w-full">Save Address</button>
+        </form>
+      `;
+      openModal('Address', content);
+    }
+
+    function handleAddressSubmit(event) {
+      event.preventDefault();
+      const address = event.target.address.value;
+      profileData.address = address;
+      document.querySelector('.profile-info').innerHTML = `
+        <p class="text-lg font-semibold text-gray-800">${profileData.name}</p>
+        <p class="text-sm text-gray-600">${profileData.email}</p>
+        <p class="text-sm text-gray-600">${profileData.phone}</p>
+        <p id="profile-address" class="text-sm text-gray-600 ${address ? '' : 'hidden'}">${address}</p>
+      `;
+      alert('Address updated successfully!');
+      closeModal();
+    }
+
+    function showNotifications() {
+      const content = `
+        <div>
+          <p class="text-gray-600 mb-4">Manage your notification preferences:</p>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-gray-800">Email Notifications</span>
+            <input type="checkbox" checked class="h-5 w-5 text-blue-500 rounded">
+          </div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-gray-800">SMS Notifications</span>
+            <input type="checkbox" class="h-5 w-5 text-blue-500 rounded">
+          </div>
+        </div>
+      `;
+      openModal('Notifications', content);
+    }
+  </script>
+</body>
+</html> 
